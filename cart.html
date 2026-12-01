@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keranjang &amp; Checkout — Romance House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" aria-label="Beranda Romance House">
+        <span class="brand-name">Romance House</span>
+        <span class="brand-tagline">Made to Celebrate, Given with Love.</span>
+      </a>
+
+      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-label="Buka menu navigasi">
+        ☰
+      </button>
+
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links" data-nav-links>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="collection.html">Our Collection</a></li>
+          <li><a href="sweet-cakes.html">Sweet Cakes</a></li>
+          <li><a href="savory-cakes.html">Savory Cakes</a></li>
+          <li><a href="custom-guide.html">Custom Guide</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="cart.html" class="cart-link" aria-label="Keranjang Belanja">
+          <span>Keranjang</span>
+          <span class="cart-badge" data-cart-count>0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="padding-bottom: 24px;">
+      <div class="container">
+        <span class="eyebrow">Shopping Cart &amp; Checkout</span>
+        <h1 class="hero-title" style="margin-bottom: 10px;">Keranjang &amp; Detail Pesanan</h1>
+        <p class="section-subtitle">
+          Lengkapi catatan ucapan atau rasa Mini Cake / Gift Set, data pemesan &amp; alamat lengkap (blok/gang), opsi dropshipper, lalu pilih metode pembayaran QRIS atau WhatsApp.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 10px;">
+      <div class="container cart-layout">
+        <div>
+          <div id="cart-items-container"></div>
+
+          <div class="info-card" style="margin-top: 18px;">
+            <h3 style="font-size: 1.15rem; margin-bottom: 6px;">Tambah Add Ons Cepat</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
+              Transparent Box (Rp 10.000), Lempengan Cokelat (Rp 10.000), Strawberry (Rp 3.000/pcs), Cherry (Rp 3.000/pcs), Lilin Angka (Rp 8.000/pcs), Lilin Gold Panjang (Rp 6.000/pcs), Acrylic Topper “Happy Birthday” (Rp 10.000).
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;" id="quick-addons-list"></div>
+          </div>
+
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <a href="sweet-cakes.html" class="btn btn-secondary btn-sm">+ Tambah Sweet Cake</a>
+            <a href="savory-cakes.html" class="btn btn-secondary btn-sm">+ Tambah Savory Cake</a>
+            <a href="custom-guide.html#panduan-ukuran" class="btn btn-dark btn-sm">Panduan Ukuran &amp; Gift Set</a>
+          </div>
+        </div>
+
+        <div class="info-card motion-card">
+          <h2 style="font-size: 1.4rem; margin-bottom: 14px;">Data Pemesan &amp; Pembayaran</h2>
+
+          <form id="checkout-form" novalidate>
+            <div class="form-group">
+              <label for="buyer-name" class="form-label">Nama Pemesan *</label>
+              <input type="text" id="buyer-name" class="form-control" placeholder="Nama lengkap pemesan" required />
+            </div>
+
+            <div class="form-group">
+              <label for="buyer-phone" class="form-label">Nomor Telepon / WhatsApp *</label>
+              <input type="tel" id="buyer-phone" class="form-control" placeholder="Contoh: 081234567890" required />
+            </div>
+
+            <div class="form-group">
+              <label for="buyer-address" class="form-label">Alamat Lengkap (Blok / Gang / No. Rumah) *</label>
+              <textarea
+                id="buyer-address"
+                rows="3"
+                class="form-control"
+                placeholder="Tulis alamat lengkap beserta Blok / Gang / RT-RW / patokan"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="event-date" class="form-label">Tanggal Perayaan / Pengambilan *</label>
+              <input type="date" id="event-date" class="form-control" required />
+            </div>
+
+            <div class="dropship-box">
+              <label style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.92rem; cursor: pointer;">
+                <input type="checkbox" id="is-dropshipper" />
+                <span>Kirim sebagai Dropshipper (Opsional)</span>
+              </label>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
+                Centang jika pesanan dikirim langsung ke alamat penerima atau kejutan untuk orang lain.
+              </p>
+
+              <div id="dropshipper-fields" style="display: none; margin-top: 14px;">
+                <div class="form-group">
+                  <label for="recipient-name" class="form-label">Nama Penerima *</label>
+                  <input type="text" id="recipient-name" class="form-control" placeholder="Nama lengkap penerima" />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="recipient-address" class="form-label">Alamat Lengkap Penerima (Blok / Gang) *</label>
+                  <textarea
+                    id="recipient-address"
+                    rows="3"
+                    class="form-control"
+                    placeholder="Alamat lengkap penerima beserta Blok / Gang / patokan"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group" style="border-top: 1px solid var(--border-soft); padding-top: 14px;">
+              <label class="form-label">Pilih Metode Pembayaran *</label>
+              <div style="display: grid; gap: 10px; margin-top: 6px;">
+                <label style="display: flex; align-items: flex-start; gap: 10px; padding: 12px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--bg-blush); cursor: pointer;">
+                  <input type="radio" name="payment-method" value="QRIS (ShopeePay)" checked style="margin-top: 3px;" />
+                  <div>
+                    <strong style="font-size: 0.92rem;">Opsi 1: Bayar pakai QRIS (ShopeePay)</strong>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">
+                      Scan QRIS, buat &amp; cetak/simpan nota bukti pembayaran, lalu otomatis diarahkan ke WhatsApp.
+                    </div>
+                  </div>
+                </label>
+
+                <label style="display: flex; align-items: flex-start; gap: 10px; padding: 12px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--bg-cream); cursor: pointer;">
+                  <input type="radio" name="payment-method" value="Bayar via WhatsApp" style="margin-top: 3px;" />
+                  <div>
+                    <strong style="font-size: 0.92rem;">Opsi 2: Bayar via WhatsApp</strong>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">
+                      Buat nota pesanan lalu langsung diarahkan ke WhatsApp Romance House untuk proses pembayaran.
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div style="border-top: 1px solid var(--border-soft); padding-top: 14px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <span style="font-weight: 700; font-size: 1rem;">Total Pembayaran</span>
+                <strong id="cart-total-display" style="font-size: 1.2rem; color: var(--accent-rose-dark);">Rp 0</strong>
+              </div>
+            </div>
+
+            <div id="qris-payment-panel" class="qris-box">
+              <div style="font-weight: 700; font-size: 0.95rem;">Pembayaran QRIS (ShopeePay)</div>
+              <div style="font-size: 0.82rem; color: var(--text-muted);">Romance House • Made to Celebrate, Given with Love.</div>
+              <div class="qr-placeholder" aria-label="Simulasi Kode QRIS ShopeePay"></div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">
+                Selesaikan pembayaran QRIS, lalu klik tombol di bawah untuk membuat nota &amp; lanjut ke WhatsApp.
+              </div>
+            </div>
+
+            <button type="submit" id="submit-order-btn" class="btn btn-primary" style="width: 100%; margin-top: 18px;">
+              Bayar QRIS, Buat Nota &amp; Ke WhatsApp
+            </button>
+          </form>
+
+          <div id="checkout-summary" style="display: none;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 Romance House. All rights reserved.</span>
+        <span>Made to Celebrate, Given with Love.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let latestOrderData = null;
+
+    function renderQuickAddons() {
+      const box = document.getElementById("quick-addons-list");
+      if (!box || typeof PRODUCTS === "undefined") return;
+      const addons = PRODUCTS.filter((p) => p.id.startsWith("sweet-addon-"));
+      box.innerHTML = addons
+        .map(
+          (a) =>
+            `<button type="button" class="btn btn-secondary btn-sm" onclick="addToCart('${a.id}'); renderCartPage();">+ ${a.name.replace("Add On: ", "")} (${formatRupiah(a.price)})</button>`
+        )
+        .join("");
+    }
+
+    function renderCartPage() {
+      const container = document.getElementById("cart-items-container");
+      const totalDisplay = document.getElementById("cart-total-display");
+      const cart = getCart();
+
+      if (!cart.length) {
+        container.innerHTML = `
+          <div class="info-card">
+            <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Keranjangmu masih kosong</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 14px;">
+              Pilih kue favorit dari koleksi Sweet Cakes atau Savory Cakes terlebih dahulu.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a href="sweet-cakes.html" class="btn btn-primary btn-sm">Lihat Sweet Cakes</a>
+              <a href="savory-cakes.html" class="btn btn-secondary btn-sm">Lihat Savory Cakes</a>
+            </div>
+          </div>
+        `;
+        totalDisplay.textContent = formatRupiah(0);
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = cart
+        .map((entry) => {
+          const product = PRODUCTS.find((p) => p.id === entry.productId);
+          if (!product) return "";
+          const subtotal = product.price * entry.qty;
+          total += subtotal;
+
+          const isSweet = product.collection === "sweet";
+          const wordCount = countWords(entry.note || "");
+
+          const sweetNoteBox = isSweet && !product.id.startsWith("sweet-addon-")
+            ? `
+              <div class="product-note" style="margin-bottom: 10px;">
+                <strong>Catatan Varian Sweet:</strong> Untuk custom desain bisa konsultasi terlebih dahulu sebelum dipesan.
+                <a href="contact.html" style="text-decoration: underline; font-weight: 700; margin-left: 4px;">Konsultasi di sini</a>
+              </div>
+            `
+            : "";
+
+          const giftSetInfo = product.isGiftSet
+            ? `<div class="product-note" style="margin-bottom: 10px;">
+                 Gift Set dalam box: pilih rasa sesuai keinginan, pita, free lettering ucapan, free lilin &amp; pisau (minimal set 4 pcs; Set 9 free transparent box).
+               </div>`
+            : "";
+
+          const flavorQuickPick =
+            (product.isMiniCake || product.isGiftSet) && typeof MINI_CAKE_FLAVORS !== "undefined"
+              ? `
+                <div style="margin-bottom: 10px;">
+                  <label class="form-label" style="font-size: 0.82rem;">Klik rasa Mini Cake (7cm) untuk menyisipkan ke catatan:</label>
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                    ${MINI_CAKE_FLAVORS.map(
+                      (flv) =>
+                        `<button type="button" class="btn btn-secondary btn-sm" style="padding: 4px 10px; font-size: 0.76rem;" onclick="appendFlavorNote('${entry.uid}', '${flv}')">+ ${flv}</button>`
+                    ).join("")}
+                  </div>
+                </div>
+              `
+              : "";
+
+          const dimsumCounter = product.isDimsum
+            ? `<div style="font-size: 0.8rem; margin-top: 6px; color: ${wordCount > 15 ? "#b42318" : "var(--text-muted)"}; font-weight: 600;">
+                 Jumlah kata ucapan Dimsum Cake: ${wordCount} / 15 kata maksimal
+               </div>`
+            : "";
+
+          const placeholderText = product.isDimsum
+            ? "Tulis ucapan untuk Dimsum Cake (maksimal 15 kata)..."
+            : product.isGiftSet
+            ? "Tulis pilihan rasa Mini Cake (7cm) & lettering ucapan..."
+            : isSweet
+            ? "Tambahkan catatan ucapan, pilihan rasa, tema warna, atau deskripsi desain custom..."
+            : "Tambahkan catatan ucapan atau detail varian/catatan produk...";
+
+          return `
+            <div class="cart-item-card">
+              <div class="cart-item-top">
+                <div>
+                  <span class="variant-badge ${isSweet ? "badge-sweet" : "badge-savory"}">
+                    ${isSweet ? "Sweet Cake" : "Savory Cake"}
+                  </span>
+                  <h3 style="font-size: 1.15rem; margin-top: 6px;">${product.name} (${product.size})</h3>
+                  <div style="font-size: 0.88rem; color: var(--text-muted);">
+                    Harga satuan: ${formatRupiah(product.price)} • Subtotal: <strong>${formatRupiah(subtotal)}</strong>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="removeCartItem('${entry.uid}'); renderCartPage();">
+                  Hapus
+                </button>
+              </div>
+
+              ${sweetNoteBox}
+              ${giftSetInfo}
+              ${flavorQuickPick}
+
+              <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+                <span style="font-size: 0.86rem; font-weight: 600;">Jumlah:</span>
+                <div class="qty-controls">
+                  <button type="button" class="qty-btn" onclick="updateCartQty('${entry.uid}', -1); renderCartPage();" aria-label="Kurangi jumlah">−</button>
+                  <span style="min-width: 24px; text-align: center; font-weight: 700;">${entry.qty}</span>
+                  <button type="button" class="qty-btn" onclick="updateCartQty('${entry.uid}', 1); renderCartPage();" aria-label="Tambah jumlah">+</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="form-label" style="font-size: 0.84rem;">Catatan / Pilihan Rasa / Note Produk</label>
+                <textarea
+                  rows="2"
+                  class="form-control"
+                  placeholder="${placeholderText}"
+                  onchange="updateCartNote('${entry.uid}', this.value)"
+                >${entry.note || ""}</textarea>
+                ${dimsumCounter}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      totalDisplay.textContent = formatRupiah(total);
+    }
+
+    function appendFlavorNote(uid, flavorName) {
+      const cart = getCart();
+      const target = cart.find((item) => item.uid === uid);
+      if (!target) return;
+      const current = (target.note || "").trim();
+      target.note = current ? `${current}, ${flavorName}` : `Rasa: ${flavorName}`;
+      saveCart(cart);
+      renderCartPage();
+    }
+
+    function renderInvoiceHTML(order, waUrl) {
+      const rowsHTML = order.items
+        .map(
+          (it, idx) => `
+          <tr>
+            <td>
+              <strong>${idx + 1}. ${it.name}</strong> (${it.size})<br />
+              <span style="font-size: 0.78rem; color: var(--text-muted);">${it.qty} × ${formatRupiah(it.price)}</span>
+              ${it.note ? `<div style="font-size: 0.78rem; color: var(--accent-rose-dark); margin-top: 2px;">Catatan: "${it.note}"</div>` : ""}
+            </td>
+            <td style="font-weight: 700; vertical-align: top;">${formatRupiah(it.subtotal)}</td>
+          </tr>
+        `
+        )
+        .join("");
+
+      const dropshipHTML = order.isDropship
+        ? `
+          <div style="background: var(--bg-blush); padding: 10px 12px; border-radius: 10px; font-size: 0.82rem; margin-bottom: 12px;">
+            <strong>Dropshipper Aktif</strong><br />
+            Penerima: <strong>${order.recipientName}</strong> • Alamat: ${order.recipientAddress}
+          </div>
+        `
+        : "";
+
+      return `
+        <div id="printable-invoice" class="invoice-card">
+          <div class="invoice-header">
+            <div>
+              <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.25rem; font-weight: 700;">Romance House</div>
+              <div style="font-size: 0.78rem; color: var(--text-muted); font-style: italic;">Made to Celebrate, Given with Love.</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-rose-dark);">Nota Pesanan</div>
+              <div style="font-size: 0.86rem; font-weight: 700;">${order.invoiceNo}</div>
+            </div>
+          </div>
+
+          <div class="invoice-meta-grid">
+            <div><strong>Tanggal &amp; Jam:</strong><br />${order.tanggal}<br />${order.jam}</div>
+            <div><strong>Tgl Perayaan/Kirim:</strong><br />${order.eventDate}</div>
+            <div><strong>Metode Bayar:</strong><br />${order.paymentMethod}</div>
+            <div><strong>Pemesan:</strong><br />${order.buyerName} (${order.buyerPhone})<br /><span style="color: var(--text-muted);">${order.buyerAddress}</span></div>
+          </div>
+
+          ${dropshipHTML}
+
+          <table class="invoice-table">
+            <thead>
+              <tr>
+                <th>Spesifikasi Item</th>
+                <th>Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHTML}</tbody>
+          </table>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 8px; font-size: 1rem;">
+            <strong>Total Pembayaran</strong>
+            <strong style="font-size: 1.15rem; color: var(--accent-rose-dark);">${formatRupiah(order.total)}</strong>
+          </div>
+
+          <div class="no-print" style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Simpan / Cetak PDF</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="downloadReceiptTxt(latestOrderData)">Unduh Nota (.TXT)</button>
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Buka Pesan di WhatsApp</a>
+          </div>
+        </div>
+      `;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderQuickAddons();
+      renderCartPage();
+
+      const dropshipCheckbox = document.getElementById("is-dropshipper");
+      const dropshipFields = document.getElementById("dropshipper-fields");
+      const qrisPanel = document.getElementById("qris-payment-panel");
+      const submitBtn = document.getElementById("submit-order-btn");
+      const paymentRadios = document.querySelectorAll('input[name="payment-method"]');
+      const checkoutForm = document.getElementById("checkout-form");
+      const summaryBox = document.getElementById("checkout-summary");
+
+      function syncPaymentUI() {
+        const selected = document.querySelector('input[name="payment-method"]:checked')?.value;
+        if (selected === "Bayar via WhatsApp") {
+          qrisPanel.style.display = "none";
+          submitBtn.textContent = "Bayar via WhatsApp & Buat Nota";
+        } else {
+          qrisPanel.style.display = "block";
+          submitBtn.textContent = "Bayar QRIS, Buat Nota & Ke WhatsApp";
+        }
+      }
+
+      paymentRadios.forEach((radio) => radio.addEventListener("change", syncPaymentUI));
+      syncPaymentUI();
+
+      dropshipCheckbox.addEventListener("change", () => {
+        dropshipFields.style.display = dropshipCheckbox.checked ? "block" : "none";
+      });
+
+      checkoutForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const cart = getCart();
+        if (!cart.length) {
+          alert("Keranjang masih kosong. Pilih produk terlebih dahulu.");
+          return;
+        }
+
+        const buyerName = document.getElementById("buyer-name").value.trim();
+        const buyerPhone = document.getElementById("buyer-phone").value.trim();
+        const buyerAddress = document.getElementById("buyer-address").value.trim();
+        const eventDate = document.getElementById("event-date").value;
+        const isDropship = dropshipCheckbox.checked;
+        const recipientName = document.getElementById("recipient-name").value.trim();
+        const recipientAddress = document.getElementById("recipient-address").value.trim();
+        const paymentMethod =
+          document.querySelector('input[name="payment-method"]:checked')?.value || "QRIS (ShopeePay)";
+
+        if (!buyerName || !buyerPhone || !buyerAddress || !eventDate) {
+          alert("Mohon lengkapi Nama Pemesan, Nomor Telepon, Alamat Lengkap (Blok/Gang), dan Tanggal Perayaan.");
+          return;
+        }
+
+        if (isDropship && (!recipientName || !recipientAddress)) {
+          alert("Karena opsi Dropshipper aktif, mohon lengkapi Nama Penerima dan Alamat Lengkap Penerima (Blok/Gang).");
+          return;
+        }
+
+        const invalidDimsum = cart.some((item) => {
+          const prod = PRODUCTS.find((p) => p.id === item.productId);
+          return prod && prod.isDimsum && countWords(item.note || "") > 15;
+        });
+
+        if (invalidDimsum) {
+          alert("Terdapat ucapan Dimsum Cake yang melebihi batas maksimal 15 kata.");
+          return;
+        }
+
+        const order = buildOrderPayload({
+          cart,
+          buyerName,
+          buyerPhone,
+          buyerAddress,
+          eventDate,
+          isDropship,
+          recipientName,
+          recipientAddress,
+          paymentMethod
+        });
+
+        latestOrderData = order;
+        const waMessage = buildWarmWhatsAppMessage(order);
+        const waUrl = getWhatsAppUrl(waMessage);
+
+        summaryBox.style.display = "block";
+        summaryBox.innerHTML = renderInvoiceHTML(order, waUrl);
+
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      });
+    });
+  </script>
+</body>
+</html>
